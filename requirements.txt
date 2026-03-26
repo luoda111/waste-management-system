@@ -1,0 +1,5 @@
+flask
+flask-sqlalchemy
+opencv-python
+pandas
+openpyxl

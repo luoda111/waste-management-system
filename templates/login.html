@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>智能垃圾分类回收平台</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family: "Microsoft YaHei",sans-serif;}
+        body{
+            background: #f5f9f7 url("/static/images/bg.jpg") center center / cover no-repeat;
+            display:grid; place-items:center; height:100vh; color:#333;
+        }
+        .card{
+            background:#fff; padding:40px; border-radius:16px;
+            box-shadow:0 8px 24px rgba(0,0,0,0.06); width:380px;
+            backdrop-filter: blur(10px);
+        }
+        .card h2{margin-bottom:24px;text-align:center;color:#009e5f;}
+        input,select,button{
+            width:100%; padding:12px 14px; border-radius:8px;
+            border:1px solid #e0e6e3; margin-bottom:14px; font-size:14px;
+        }
+        button{background:#009e5f;color:white;border:none;cursor:pointer;font-weight:bold;}
+        .footer{text-align:center;margin-top:10px;font-size:14px;}
+        a{color:#009e5f;text-decoration:none;}
+
+        /* 轮播图样式 */
+        .slider {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .slides {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            animation: slide 15s linear infinite;
+        }
+        .slides img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        @keyframes slide {
+            0%   { transform: translateX(0); }
+            16%  { transform: translateX(-100%); }
+            32%  { transform: translateX(-200%); }
+            48%  { transform: translateX(-300%); }
+            64%  { transform: translateX(-400%); }
+            80%  { transform: translateX(-500%); }
+            100% { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+
+    <!-- ✅ 正确轮播结构：必须套一层 slides -->
+    <div class="slider">
+        <div class="slides">
+            <img src="/static/images/1.jpg" alt="banner">
+            <img src="/static/images/2.jpg" alt="banner">
+            <img src="/static/images/3.jpg" alt="banner">
+            <img src="/static/images/4.jpg" alt="banner">
+            <img src="/static/images/5.jpg" alt="banner">
+            <img src="/static/images/6.jpg" alt="banner">
+        </div>
+    </div>
+
+    <h2>智能垃圾分类回收平台</h2>
+    <form action="/check" method="post">
+        <input name="account" placeholder="账号" required>
+        <input name="pwd" type="password" placeholder="密码" required>
+        <select name="role">
+            <option value="user">普通用户</option>
+            <option value="worker">回收员</option>
+            <option value="admin">管理员</option>
+        </select>
+        <button type="submit">登录</button>
+    </form>
+    <div class="footer">
+        没有账号？<a href="/reg">立即注册</a>
+    </div>
+</div>
+</body>
+</html>

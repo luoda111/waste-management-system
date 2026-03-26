@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>注册</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family: "Microsoft YaHei",sans-serif;}
+        body{background:#f5f9f7;display:grid;place-items:center;height:100vh;color:#333;}
+        .card{background:#fff;padding:40px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,0.06);width:380px;}
+        .card h2{margin-bottom:24px;text-align:center;color:#009e5f;}
+        input,select,button{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #e0e6e3;margin-bottom:14px;font-size:14px;}
+        button{background:#009e5f;color:white;border:none;cursor:pointer;font-weight:bold;}
+        .footer{text-align:center;margin-top:10px;font-size:14px;}
+        a{color:#009e5f;}
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>用户注册</h2>
+    <form action="/do_reg" method="post">
+        <input name="account" placeholder="账号" required>
+        <input name="pwd" placeholder="密码" required>
+        <select name="role">
+            <option value="user">用户</option>
+            <option value="worker">回收员</option>
+        </select>
+        <button type="submit">注册</button>
+    </form>
+    <div class="footer">
+        <a href="/">返回登录</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>垃圾分类科普</title>
+    <style>
+        *{font-family:"Microsoft YaHei";margin:0;padding:0;box-sizing:border-box;}
+        body{background:#f5f9f7;padding:40px;}
+        .container{max-width:900px;margin:0 auto;}
+        h2{color:#009e5f;margin-bottom:20px;}
+        .item{background:#fff;padding:20px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.04);}
+        .item h3{color:#333;margin-bottom:8px;}
+        .back{margin-bottom:20px;display:inline-block;color:#009e5f;text-decoration:none;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="/" class="back">← 返回登录</a>
+    <h2>垃圾分类科普知识</h2>
+    {% for i in list %}
+    <div class="item">
+        <h3>{{i.title}}</h3>
+        <p>{{i.content}}</p>
+    </div>
+    {% endfor %}
+</div>
+</body>
+</html>

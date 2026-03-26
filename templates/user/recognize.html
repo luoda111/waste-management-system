@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>图片识别</title>
+    <style>
+        *{font-family:"Microsoft YaHei";margin:0;padding:0;box-sizing:border-box;}
+        body{background:#f5f9f7;padding:40px;}
+        .container{max-width:800px;margin:0 auto;}
+        .card{background:#fff;padding:24px;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.05);}
+        h2{color:#009e5f;margin-bottom:20px;}
+        .back{color:#009e5f;margin-bottom:20px;display:inline-block;text-decoration:none;}
+        input,button{padding:10px 14px;border-radius:8px;margin-right:6px;}
+        button{background:#009e5f;color:white;border:none;cursor:pointer;}
+        img{max-width:100%;border-radius:12px;margin-top:20px;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+        .result{margin-top:20px;font-size:18px;font-weight:bold;color:#009e5f;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="/user/index" class="back">← 返回用户中心</a>
+    <div class="card">
+        <h2>垃圾图片智能识别</h2>
+        <form method="post" enctype="multipart/form-data">
+            <input type="file" name="img" required>
+            <button>开始识别</button>
+        </form>
+        {% if img %}
+        <img src="/static/uploads/{{img}}">
+        <div class="result">识别结果：{{res}}</div>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

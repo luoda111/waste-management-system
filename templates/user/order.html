@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>预约回收</title>
+    <style>
+        *{font-family:"Microsoft YaHei";margin:0;padding:0;box-sizing:border-box;}
+        body{background:#f5f9f7;padding:40px;}
+        .container{max-width:700px;margin:0 auto;}
+        .card{background:#fff;padding:24px;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.05);}
+        h2{color:#009e5f;margin-bottom:20px;}
+        .back{color:#009e5f;margin-bottom:20px;display:inline-block;text-decoration:none;}
+        input,select,button{width:100%;padding:12px;border-radius:8px;border:1px solid #ddd;margin-bottom:14px;}
+        button{background:#009e5f;color:white;border:none;cursor:pointer;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="/user/index" class="back">← 返回用户中心</a>
+    <div class="card">
+        <h2>垃圾回收预约</h2>
+        <form method="post">
+            <input name="addr" placeholder="详细地址" required>
+            <input name="location" placeholder="位置经纬度（可选）">
+            <select name="kind">
+                <option>可回收物</option>
+                <option>厨余垃圾</option>
+                <option>有害垃圾</option>
+                <option>其他垃圾</option>
+            </select>
+            <input type="datetime-local" name="time" required>
+            <button>提交预约</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

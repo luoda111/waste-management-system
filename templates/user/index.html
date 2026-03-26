@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>用户中心</title>
+    <style>
+        *{font-family:"Microsoft YaHei";margin:0;padding:0;box-sizing:border-box;}
+        body{background:#f5f9f7;padding:40px;}
+        .container{max-width:1000px;margin:0 auto;}
+        h2{color:#009e5f;margin-bottom:20px;}
+        .menu{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px;}
+        .menu a{background:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;color:#333;box-shadow:0 2px 6px rgba(0,0,0,0.04);}
+        .menu a:hover{background:#e6f7ef;color:#009e5f;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>欢迎，{{user}}</h2>
+    <div class="menu">
+        <a href="/user/recognize">垃圾图片识别</a>
+        <a href="/user/camera">实时摄像头识别</a>
+        <a href="/user/order">回收预约</a>
+        <a href="/user/myorder">我的订单</a>
+        <a href="/knowledge">科普知识</a>
+        <a href="/logout">退出登录</a>
+    </div>
+</div>
+</body>
+</html>

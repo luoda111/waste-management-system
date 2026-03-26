@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>我的订单</title>
+    <style>
+        *{font-family:"Microsoft YaHei";margin:0;padding:0;box-sizing:border-box;}
+        body{background:#f5f9f7;padding:40px;}
+        .container{max-width:1000px;margin:0 auto;}
+        h2{color:#009e5f;margin-bottom:20px;}
+        .back{color:#009e5f;margin-bottom:20px;display:inline-block;text-decoration:none;}
+        table{width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.04);border-collapse:collapse;}
+        th,td{padding:14px;text-align:left;}
+        th{background:#e6f7ef;color:#009e5f;}
+        td{border-bottom:1px solid #f0f0f0;}
+        select,button{padding:6px 8px;border-radius:6px;}
+        button{background:#009e5f;color:white;border:none;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="/user/index" class="back">← 返回用户中心</a>
+    <h2>我的预约订单</h2>
+    <table>
+        <tr><th>地址</th><th>类型</th><th>状态</th><th>评分</th></tr>
+        {% for i in list %}
+        <tr>
+            <td>{{i.addr}}</td>
+            <td>{{i.kind}}</td>
+            <td>{{i.status}}</td>
+            <td>
+                {% if i.status=='已完成' and i.score==0 %}
+                <form method="post" action="/user/score/{{i.id}}" style="display:inline;">
+                    <select name="score">
+                        <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                    </select>
+                    <button>提交</button>
+                </form>
+                {% else %}
+                {{i.score}}
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>

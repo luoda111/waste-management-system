@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>科普管理</title>
+    <style>
+        *{font-family:"Microsoft YaHei";margin:0;padding:0;box-sizing:border-box;}
+        body{background:#f5f9f7;padding:40px;}
+        .container{max-width:900px;margin:0 auto;}
+        h2{color:#009e5f;margin-bottom:20px;}
+        .back{color:#009e5f;text-decoration:none;margin-bottom:20px;display:inline-block;}
+        .form-card{background:#fff;padding:24px;border-radius:16px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,0.04);}
+        input,textarea,button{width:100%;padding:12px;border-radius:8px;border:1px solid #ddd;margin-bottom:14px;}
+        button{background:#009e5f;color:white;border:none;cursor:pointer;}
+        .item{background:#fff;padding:16px;border-radius:12px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,0.03);}
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="/admin/index" class="back">← 管理后台</a>
+    <div class="form-card">
+        <h2>添加科普知识</h2>
+        <form action="/admin/add_know" method="post">
+            <input name="title" placeholder="标题" required>
+            <textarea name="content" rows="4" placeholder="内容" required></textarea>
+            <button>添加</button>
+        </form>
+    </div>
+    {% for i in list %}
+    <div class="item">
+        <h3>{{i.title}}</h3>
+        <p>{{i.content}}</p>
+    </div>
+    {% endfor %}
+</div>
+</body>
+</html>
