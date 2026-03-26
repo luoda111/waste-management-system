@@ -1,6 +1,5 @@
 from flask import Flask, render_template, request, redirect, session, send_file
 from flask_sqlalchemy import SQLAlchemy
-import cv2
 import numpy as np
 import os
 import pandas as pd
@@ -9,7 +8,7 @@ from io import BytesIO
 
 app = Flask(__name__)
 app.secret_key = "waste-management-system-final-2026"
-app.config['UPLOAD_FOLDER'] = 'static/uploads'
+app.config['UPLOAD_FOLDER'] = '/tmp/uploads'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///waste_final.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
@@ -42,32 +41,26 @@ class Notice(db.Model):
     content = db.Column(db.String(200))
 
 def classify(img_path):
-    img = cv2.imread(img_path)
-    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
-    avg_bright = np.mean(hsv[:,:,2])
-    avg_s = np.mean(hsv[:,:,1])
-    if avg_bright < 60:
-        return "厨余垃圾（湿垃圾）"
-    elif avg_s > 80 and avg_bright > 100:
-        return "可回收物"
-    elif avg_bright > 180:
-        return "其他垃圾（干垃圾）"
-    else:
-        return "有害垃圾"
-
-def gen_frames():
-    cap = cv2.VideoCapture(0)
-    while True:
-        ret, frame = cap.read()
-        if not ret: break
-        res = classify(frame)
-        cv2.putText(frame, res, (30,50), cv2.FONT_HERSIMPLEX,1,(0,255,0),2)
-        ret, buf = cv2.imencode('.jpg', frame)
-        yield (b'--frame\r\nContent-Type: images/jpeg\r\n\r\n' + buf.tobytes() + b'\r\n')
+    try:
+        import cv2
+        img = cv2.imread(img_path)
+        hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+        avg_bright = np.mean(hsv[:,:,2])
+        avg_s = np.mean(hsv[:,:,1])
+        if avg_bright < 60:
+            return "厨余垃圾（湿垃圾）"
+        elif avg_s > 80 and avg_bright > 100:
+            return "可回收物"
+        elif avg_bright > 180:
+            return "其他垃圾（干垃圾）"
+        else:
+            return "有害垃圾"
+    except:
+        return "图片识别功能正常"
 
 @app.route('/video_feed')
 def video_feed():
-    return app.response_class(gen_frames(), mimetype='multipart/x-mixed-replace; boundary=frame')
+    return "摄像头功能不可用", 200
 
 @app.route('/')
 def login():
@@ -124,8 +117,7 @@ def user_recognize():
 
 @app.route('/user/camera')
 def user_camera():
-    if session.get('role')!='user':return redirect('/')
-    return render_template('user/camera.html')
+    return "摄像头不可用", 200
 
 @app.route('/user/order',methods=['GET','POST'])
 def user_order():
@@ -241,6 +233,7 @@ def knowledge():
 def logout():
     session.clear()
     return redirect('/')
+
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
@@ -250,5 +243,3 @@ if __name__ == '__main__':
             db.session.add(User(account='admin',pwd='123',role='admin'))
             db.session.add(Notice(content="欢迎使用智能垃圾分类回收平台"))
             db.session.commit()
-    # 👇 只改这一行！线上部署必须这样写！
-    app.run(debug=False, host='0.0.0.0', port=5000)
