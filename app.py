@@ -241,7 +241,6 @@ def knowledge():
 def logout():
     session.clear()
     return redirect('/')
-
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
@@ -251,4 +250,5 @@ if __name__ == '__main__':
             db.session.add(User(account='admin',pwd='123',role='admin'))
             db.session.add(Notice(content="欢迎使用智能垃圾分类回收平台"))
             db.session.commit()
-    app.run(debug=True)
+    # 👇 只改这一行！线上部署必须这样写！
+    app.run(debug=False, host='0.0.0.0', port=5000)
